@@ -1,0 +1,333 @@
+```html
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>T-shirts Style 診断 | FELICE</title>
+
+<style>
+
+body{
+font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial;
+margin:0;
+background:#f6f6f6;
+text-align:center;
+}
+
+header{
+background:white;
+padding:40px 20px;
+border-bottom:1px solid #eee;
+}
+
+h1{
+font-size:32px;
+margin:0;
+}
+
+.sub{
+color:#888;
+margin-top:8px;
+font-size:14px;
+}
+
+.container{
+max-width:720px;
+margin:auto;
+padding:20px;
+}
+
+.question{
+display:none;
+margin-top:40px;
+}
+
+.question.active{
+display:block;
+}
+
+.question p{
+font-size:20px;
+margin-bottom:20px;
+}
+
+.btn{
+display:block;
+width:100%;
+max-width:320px;
+margin:12px auto;
+padding:16px;
+font-size:16px;
+border:none;
+border-radius:8px;
+background:#f2d8a7;
+cursor:pointer;
+}
+
+.btn:hover{
+background:#e9c88a;
+}
+
+.result{
+display:none;
+margin-top:30px;
+}
+
+.result h2{
+font-size:26px;
+}
+
+.products{
+margin-top:30px;
+}
+
+.product{
+background:white;
+padding:15px;
+margin:18px auto;
+max-width:420px;
+border-radius:10px;
+box-shadow:0 4px 12px rgba(0,0,0,0.08);
+}
+
+.rank{
+background:#111;
+color:white;
+font-size:12px;
+padding:4px 8px;
+display:inline-block;
+margin-bottom:8px;
+border-radius:4px;
+}
+
+.product img{
+width:100%;
+border-radius:8px;
+}
+
+.product-title{
+font-size:15px;
+margin:10px 0;
+}
+
+.product a{
+display:block;
+margin-top:10px;
+background:#111;
+color:white;
+padding:12px;
+text-decoration:none;
+border-radius:6px;
+}
+
+.product a:hover{
+background:#333;
+}
+
+.restart{
+margin-top:30px;
+padding:12px 20px;
+border:none;
+background:#555;
+color:white;
+border-radius:6px;
+cursor:pointer;
+.more-link{
+margin-top:20px;
+}
+
+.more-link a{
+display:inline-block;
+padding:12px 20px;
+background:#ffffff;
+border:1px solid #111;
+text-decoration:none;
+color:#111;
+border-radius:6px;
+}
+
+.more-link a:hover{
+background:#111;
+color:white;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>T-shirts Style 診断</h1>
+<div class="sub">Select Shop FELICE </div>
+</header>
+
+<div class="container">
+
+<!-- Q1 -->
+
+<div id="q1" class="question active">
+<p>Tシャツを選ぶとき重視するのは？</p>
+<button class="btn" onclick="answer('easy')">着回しやすさ</button>
+<button class="btn" onclick="answer('design')">デザイン</button>
+</div>
+
+<!-- Q2 -->
+
+<div id="q2" class="question">
+<p>普段よく履くボトムスは？</p>
+<button class="btn" onclick="showResult('minimal')">スラックス</button>
+<button class="btn" onclick="next('q3')">デニム</button>
+</div>
+
+<!-- Q3 -->
+
+<div id="q3" class="question">
+<p>Tシャツのシルエットは？</p>
+<button class="btn" onclick="showResult('paris')">ベーシック</button>
+<button class="btn" onclick="showResult('designer')">トレンド</button>
+</div>
+
+<!-- Q4 -->
+
+<div id="q4" class="question">
+<p>好きなコーデは？</p>
+<button class="btn" onclick="next('q3')">カジュアル</button>
+<button class="btn" onclick="showResult('classic')">きれいめ</button>
+</div>
+
+<!-- RESULT -->
+
+<div id="result" class="result">
+
+<h2 id="resultTitle"></h2>
+<p id="resultText"></p>
+
+<div class="products" id="productArea"></div>
+
+<button class="restart" onclick="location.reload()">もう一度診断</button>
+
+</div>
+
+</div>
+
+<script>
+
+function hideAll(){
+document.querySelectorAll(".question").forEach(q=>{
+q.classList.remove("active");
+});
+}
+
+function answer(type){
+hideAll();
+if(type==="easy"){
+document.getElementById("q2").classList.add("active");
+}else{
+document.getElementById("q4").classList.add("active");
+}
+}
+
+function next(id){
+hideAll();
+document.getElementById(id).classList.add("active");
+}
+
+function showResult(type){
+
+hideAll();
+
+let title="";
+let text="";
+let products="";
+
+if(type==="minimal"){
+title="モダンミニマル";
+text="シンプルで洗練されたスタイル";
+
+products=`
+
+<div class="product">
+<div class="rank">人気No.1</div>
+<img src="images/js-j40gc0118j2010_2.jpg">
+<div class="product-title">JILSANDER</div>
+<a href="https://item.rakuten.co.jp/select-felice2017/js-j40gc0118j2010/?variantId=js-j40gc0118j2010-porcelain-m" target="_blank">楽天で見る</a>
+</div>
+
+<div class="product">
+<div class="rank">人気No.2</div>
+<img src="images/m6-s62gd0210m2011_5.webp">
+<div class="product-title">MM6 MAISON MARGIELA </div>
+<a href="https://item.rakuten.co.jp/select-felice2017/m6-s62gd0210m2011/" target="_blank">楽天で見る</a>
+</div>
+<di class="more-link">
+<a href="https://search.rakuten.co.jp/search/mall/modermi/?sid=348198&l-id=contents_widget_in_shop_keywords" target="_blank">
+モダンミニマルの全商品はこちら →
+</a>
+</di
+`;
+}
+
+if(type==="paris"){
+title="大人カジュアル";
+text="大人の余裕を感じるカジュアルスタイル";
+
+products=`
+
+<div class="product">
+<div class="rank">おすすめ</div>
+<img src="商品画像URL">
+<div class="product-title">フレンチカジュアルT</div>
+<a href="楽天商品URL" target="_blank">楽天で見る</a>
+</div>
+
+`;
+}
+
+if(type==="designer"){
+title="モードストリート";
+text="スタイリッシュなモード感のあるスタイル";
+
+products=`
+
+<div class="product">
+<div class="rank">人気</div>
+<img src="商品画像URL">
+<div class="product-title">オーバーサイズT</div>
+<a href="楽天商品URL" target="_blank">楽天で見る</a>
+</div>
+
+`;
+}
+
+if(type==="classic"){
+title="エレガントシック";
+text="上品で落ち着いたきれいめスタイル";
+
+products=`
+
+<div class="product">
+<div class="rank">おすすめ</div>
+<img src="商品画像URL">
+<div class="product-title">上品シンプルT</div>
+<a href="楽天商品URL" target="_blank">楽天で見る</a>
+</div>
+
+`;
+}
+
+document.getElementById("resultTitle").innerText="あなたのタイプは「"+title+"」";
+document.getElementById("resultText").innerText=text;
+document.getElementById("productArea").innerHTML=products;
+
+document.getElementById("result").style.display="block";
+
+}
+
+</script>
+
+</body>
+</html>
+```
+
